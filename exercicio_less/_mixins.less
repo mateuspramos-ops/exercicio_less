@@ -1,0 +1,44 @@
+// ================================
+// less/_mixins.less
+// Mixins reutilizáveis
+// ================================
+
+@import '_variables';
+
+// Flex center
+.flex-center() {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Flex between
+.flex-between() {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Transição padrão
+.transition(@prop: all, @dur: 0.3s) {
+  transition: @prop @dur ease;
+}
+
+// Botão base
+.btn-base(@bg, @color) {
+  display: inline-block;
+  background-color: @bg;
+  color: @color;
+  padding: @spacing-xs @spacing-md;
+  border-radius: @border-radius;
+  font-weight: @font-weight-bold;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  .transition();
+
+  &:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+  }
+}

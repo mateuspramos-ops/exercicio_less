@@ -1,0 +1,143 @@
+// ================================
+// less/_projects.less
+// Seção de projetos
+// ================================
+
+@import '_variables';
+@import '_mixins';
+
+// Mapa de tags de tecnologia (variáveis como mapa)
+@tag-bg-js:     #f7df1e;
+@tag-color-js:  #000000;
+@tag-bg-html:   #e34f26;
+@tag-color-html: @color-white;
+@tag-bg-css:    #264de4;
+@tag-color-css: @color-white;
+@tag-bg-react:  #61dafb;
+@tag-color-react: #000000;
+
+.projects {
+  padding: @spacing-xxl 0;
+  background-color: @color-bg;
+
+  .section-header {
+    text-align: center;
+    margin-bottom: @spacing-xl;
+
+    .section-label {
+      font-size: @font-size-sm;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: @color-primary;
+      margin-bottom: @spacing-xs;
+    }
+
+    h2 {
+      font-size: @font-size-xl;
+      font-weight: @font-weight-bold;
+      color: @color-white;
+    }
+
+    p {
+      color: @color-text-muted;
+      margin-top: @spacing-xs;
+    }
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: @spacing-md;
+
+    // Escaping em media query
+    @media (max-width: ~"@{breakpoint-lg}") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: ~"@{breakpoint-md}") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .project-card {
+    background-color: @color-bg-card;
+    border: 1px solid @color-border;
+    border-radius: @border-radius-lg;
+    overflow: hidden;
+    .transition(transform);
+
+    &:hover {
+      transform: translateY(-6px);
+      border-color: @color-primary;
+    }
+
+    .project-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      filter: brightness(0.85);
+      .transition(filter);
+    }
+
+    &:hover .project-img {
+      filter: brightness(1);
+    }
+
+    .project-body {
+      padding: @spacing-md;
+
+      h3 {
+        font-size: @font-size-lg;
+        font-weight: @font-weight-bold;
+        color: @color-white;
+        margin-bottom: @spacing-xs;
+      }
+
+      p {
+        font-size: @font-size-sm;
+        color: @color-text-muted;
+        margin-bottom: @spacing-sm;
+        line-height: 1.6;
+      }
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: @spacing-sm;
+
+      .tag {
+        font-size: 11px;
+        font-weight: @font-weight-bold;
+        padding: 3px 10px;
+        border-radius: 20px;
+
+        // Tags com variáveis como mapa
+        &.tag-js    { background: @tag-bg-js;    color: @tag-color-js; }
+        &.tag-html  { background: @tag-bg-html;  color: @tag-color-html; }
+        &.tag-css   { background: @tag-bg-css;   color: @tag-color-css; }
+        &.tag-react { background: @tag-bg-react; color: @tag-color-react; }
+      }
+    }
+
+    .project-links {
+      display: flex;
+      gap: @spacing-xs;
+
+      a {
+        font-size: @font-size-sm;
+        color: @color-primary;
+        border: 1px solid @color-primary;
+        padding: 4px 12px;
+        border-radius: @border-radius;
+        .transition();
+
+        &:hover {
+          background-color: @color-primary;
+          color: @color-white;
+        }
+      }
+    }
+  }
+}

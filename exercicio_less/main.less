@@ -1,0 +1,21 @@
+// ================================
+// less/main.less
+// Arquivo principal — importa todos os módulos
+// Para compilar: lessc less/main.less styles.css
+// ================================
+
+// 1. Abstracts (sem output CSS direto)
+@import '_variables';
+@import '_mixins';
+
+// 2. Base
+@import '_reset';
+
+// 3. Layout
+@import '_layout';
+
+// 4. Componentes e seções
+@import '_header';
+@import '_hero';
+@import '_projects';
+@import '_contact';

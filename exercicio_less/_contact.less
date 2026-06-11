@@ -1,0 +1,79 @@
+// ================================
+// less/_contact.less
+// Seção de contato e footer
+// ================================
+
+@import '_variables';
+@import '_mixins';
+
+.contact {
+  padding: @spacing-xxl 0;
+  background-color: @color-bg-card;
+  border-top: 1px solid @color-border;
+  text-align: center;
+
+  .section-label {
+    font-size: @font-size-sm;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: @color-primary;
+    margin-bottom: @spacing-xs;
+  }
+
+  h2 {
+    font-size: @font-size-xl;
+    font-weight: @font-weight-bold;
+    color: @color-white;
+    margin-bottom: @spacing-xs;
+  }
+
+  p {
+    color: @color-text-muted;
+    margin-bottom: @spacing-lg;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: @spacing-md;
+    flex-wrap: wrap;
+
+    a {
+      .flex-center();
+      gap: @spacing-xs;
+      padding: @spacing-xs @spacing-md;
+      border: 1px solid @color-border;
+      border-radius: @border-radius;
+      color: @color-text-muted;
+      font-size: @font-size-sm;
+      .transition();
+
+      &:hover {
+        border-color: @color-primary;
+        color: @color-primary;
+      }
+
+      img {
+        width: 18px;
+        height: 18px;
+        filter: invert(0.6);
+      }
+    }
+  }
+}
+
+footer {
+  background-color: @color-bg;
+  border-top: 1px solid @color-border;
+  padding: @spacing-md;
+  text-align: center;
+
+  p {
+    font-size: @font-size-sm;
+    color: @color-text-muted;
+
+    span {
+      color: @color-primary;
+    }
+  }
+}

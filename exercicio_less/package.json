@@ -1,0 +1,13 @@
+{
+  "name": "exercicio-less",
+  "version": "1.0.0",
+  "description": "Exercício LESS — portfólio com variáveis, módulos, escapings e mapas",
+  "scripts": {
+    "less": "lessc less/main.less styles.css",
+    "less:watch": "less-watch-compiler less/main.less styles.css"
+  },
+  "devDependencies": {
+    "less": "^4.2.0",
+    "less-watch-compiler": "^1.16.3"
+  }
+}

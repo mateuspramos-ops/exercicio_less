@@ -1,0 +1,48 @@
+// ================================
+// less/_header.less
+// Cabeçalho e navegação
+// ================================
+
+@import '_variables';
+@import '_mixins';
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: rgba(15, 15, 15, 0.92);
+  border-bottom: 1px solid @color-border;
+  backdrop-filter: blur(10px);
+
+  .container {
+    .flex-between();
+    padding: @spacing-sm @spacing-md;
+  }
+
+  .logo {
+    font-size: @font-size-lg;
+    font-weight: @font-weight-bold;
+    color: @color-white;
+
+    span {
+      color: @color-primary;
+    }
+  }
+
+  nav ul {
+    display: flex;
+    gap: @spacing-md;
+
+    li a {
+      font-size: @font-size-sm;
+      color: @color-text-muted;
+      .transition(color);
+
+      &:hover {
+        color: @color-primary;
+      }
+    }
+  }
+}
